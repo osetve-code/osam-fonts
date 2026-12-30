@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https:;">
+    <title>Osam ãhmad | پلاتفۆرمێ جیهانی یێ فۆنتان</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Noto Sans Arabic"', 'Inter', 'sans-serif'] },
+                    colors: { gold: '#D4AF37', midnight: '#0B1120', cream: '#FAF6F0' }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Bebas+Neue&family=Cairo:wght@400;700;900&family=Cinzel:wght@400;700&family=Fira+Code:wght@400;700&family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;700&family=Lalezar&family=Montserrat:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Sans+Arabic:wght@400;700;900&family=Pacifico&family=Playfair+Display:wght@400;700&family=Poppins:wght@400;700&family=Reem+Kufi:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.45); border-radius: 9999px; }
+        .gradient-text-gold { background: linear-gradient(135deg, #D4AF37 0%, #F59E0B 50%, #B45309 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gradient-text-ocean { background: linear-gradient(135deg, #0EA5E9 0%, #6366F1 50%, #A855F7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans antialiased">
+
+    <header class="sticky top-0 z-40 glass bg-white/85 dark:bg-slate-950/85 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <a href="#" class="flex items-center gap-3 shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 flex items-center justify-center font-black" style="font-family:'Cinzel',serif;">Oã</div>
+                <div class="flex flex-col">
+                    <span class="text-lg sm:text-2xl font-black leading-none" dir="ltr">Osam ãhmad</span>
+                    <span class="text-[10px] font-bold text-amber-600 dark:text-amber-400 tracking-widest uppercase">Global Font Studio</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+                <a href="#home" class="hover:text-amber-500">سەرەکی</a>
+                <a href="#fonts-section" class="hover:text-amber-500">فۆنتەکان</a>
+                <button onclick="openAdvertiseModal()" class="px-4 py-1.5 rounded-full bg-amber-500 text-slate-950 font-bold hover:opacity-90">ڕێکلاما خۆ لێرە بدە</button>
+                <a href="#about" class="hover:text-amber-500">دەربارە</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button onclick="openAdvertiseModal()" class="md:hidden p-2.5 rounded-xl bg-amber-500 text-slate-950" title="ڕێکلام"><i data-lucide="megaphone" class="w-4 h-4"></i></button>
+                <button id="toggleFavoritesBtn" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center gap-1.5 text-xs font-bold">
+                    <i data-lucide="heart" class="w-4 h-4 text-rose-500"></i>
+                    <span id="favCount">0</span>
+                </button>
+                <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800" aria-label="ڕووناکی">
+                    <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="pt-12 pb-8 sm:pt-16 text-center px-4">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-3xl sm:text-5xl font-black mb-4">جوانیا پەیڤان ب <span class="gradient-text-gold" dir="ltr">Osam ãhmad</span> تاقی بکە</h1>
+            <div class="max-w-2xl mx-auto bg-white dark:bg-slate-900 p-2 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-2">
+                <input type="text" id="heroTextInput" maxlength="160" value="جوانیا پەیڤێ، هونەرێ نڤیسینێیە" class="flex-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 outline-none text-base font-medium">
+                <div class="flex gap-2">
+                    <button onclick="setSampleText('ku')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">کوردی</button>
+                    <button onclick="setSampleText('en')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">English</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+        <div id="topAdSlot" class="max-w-4xl mx-auto"></div>
+        <div class="max-w-4xl mx-auto flex justify-end mt-2">
+            <button onclick="openAdvertiseModal('top')" class="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline">+ ڕێکلاما خۆ لێرە بدە (۱ ڕۆژ $2 • ۱ حەفتی $5 • ۱ هەیڤ $15)</button>
+        </div>
+    </div>
+
+    <section id="controls-bar" class="sticky top-16 sm:top-20 z-30 glass bg-white/90 dark:bg-slate-900/90 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-bold">قەبارە: <span id="fontSizeValue" class="font-mono">36px</span></span>
+                <input type="range" id="fontSizeSlider" min="16" max="72" value="36" class="w-24 accent-amber-500">
+            </div>
+            <select id="fontWeightSelect" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+                <option value="400" selected>Regular (400)</option>
+                <option value="700">Bold (700)</option>
+                <option value="900">Black (900)</option>
+            </select>
+            <div class="flex items-center gap-1.5">
+                <button onclick="setTextColor('default')" class="w-6 h-6 rounded-full bg-slate-900 dark:bg-white border"></button>
+                <button onclick="setTextColor('#D4AF37')" class="w-6 h-6 rounded-full bg-[#D4AF37]"></button>
+                <button onclick="setTextColor('#10B981')" class="w-6 h-6 rounded-full bg-[#10B981]"></button>
+                <button onclick="setTextColor('gradient-text-gold')" class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-700 to-yellow-200"></button>
+                <button onclick="setTextColor('gradient-text-ocean')" class="w-6 h-6 rounded-full bg-gradient-to-tr from-sky-500 to-purple-500"></button>
+                <input type="color" id="customColorPicker" value="#D4AF37" class="w-6 h-6 rounded-full cursor-pointer border-0 p-0">
+            </div>
+            <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                <button onclick="setCardBg('default')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-700">بنەڕەت</button>
+                <button onclick="setCardBg('cream')" class="w-6 h-6 rounded-lg bg-[#FAF6F0] border"></button>
+                <button onclick="setCardBg('midnight')" class="w-6 h-6 rounded-lg bg-[#0B1120]"></button>
+            </div>
+            <button onclick="resetControls()" class="p-2 rounded-xl text-slate-500 hover:text-rose-500" title="زڤڕاندن"><i data-lucide="rotate-ccw" class="w-4 h-4"></i></button>
+        </div>
+    </section>
+
+    <main id="fonts-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryPills">
+                <button data-category="all" class="cat-pill px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-slate-900 text-white dark:bg-amber-500 dark:text-slate-950">هەموو</button>
+                <button data-category="arabic" class="cat-pill px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">کوردی و عەرەبی</button>
+                <button data-category="sans" class="cat-pill px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">مۆدێرن</button>
+                <button data-category="serif" class="cat-pill px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">کلاسیک</button>
+                <button data-category="display" class="cat-pill px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">نمایشی</button>
+                <button data-category="handwriting" class="cat-pill px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">دەستنووسی</button>
+                <button data-category="mono" class="cat-pill px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">کۆد</button>
+            </div>
+            <input type="text" id="searchInput" maxlength="60" placeholder="ل فۆنتەکێ بگەڕە..." class="w-full lg:w-72 px-4 py-2.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm outline-none">
+        </div>
+
+        <div class="flex items-center justify-between mb-4 text-xs text-slate-500">
+            <span id="resultsCount"></span>
+            <span id="activeFilterLabel" class="font-bold text-amber-600 hidden">دڵخوازان بتنێ</span>
+        </div>
+
+        <div id="fontsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="emptyState" class="hidden text-center py-16 text-sm text-slate-500">چ فۆنت نەهاتنە دیتن.</div>
+
+        <div class="mt-12">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-slate-500">ڕێکلامێن جیهانی</span>
+                <button onclick="openAdvertiseModal('square')" class="text-xs font-bold text-amber-600 hover:underline">+ ڕێکلاما خۆ ل ڤێرە دانە</button>
+            </div>
+            <div id="squareAdSlot" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+    </main>
+
+    <section id="about" class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 py-14 text-center px-4">
+        <h2 class="text-2xl font-black mb-2">دەربارەی <span class="text-amber-500" dir="ltr">Osam ãhmad</span></h2>
+        <p class="text-sm text-slate-500 max-w-xl mx-auto mb-5">
+            پلاتفۆرمێ جیهانی یێ فۆنتان و ڕێکلامێن ساناهی ب <strong>FIB</strong> و <strong>SuperQi</strong> ل سەر ژمارا <strong dir="ltr">07518312931</strong>.
+        </p>
+        <button onclick="openAdvertiseModal()" class="px-6 py-3 rounded-2xl bg-amber-500 text-slate-950 font-black text-sm">ڕێکلاما خۆ بەلاڤ بکە</button>
+    </section>
+
+    <!-- Self-Serve Ads Modal -->
+    <div id="advertiseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 glass">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 relative">
+            <button onclick="closeAdvertiseModal()" class="absolute left-5 top-5 p-2 rounded-full bg-slate-100 dark:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <h3 class="text-2xl font-black mb-1">ڕێکلاما خۆ ل <span class="text-amber-500" dir="ltr">Osam ãhmad</span> بەلاڤ بکە</h3>
+            <p class="text-xs text-slate-500 mb-5">
+                پارەدان ب <strong>FIB</strong> یان <strong>SuperQi</strong> بۆ ژمارا <strong dir="ltr">07518312931</strong>. داخوازی ب WhatsApp دهێتە هنارتن، و ڕێکلام پشتی پشکنینا پارەی دهێتە بەلاڤکرن.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <form id="adSubmissionForm" class="lg:col-span-7 space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="adBrandInput" required maxlength="50" placeholder="ناڤێ براندی *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm outline-none">
+                        <input type="url" id="adUrlInput" required maxlength="200" dir="ltr" placeholder="https://example.com *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm outline-none">
+                    </div>
+                    <input type="text" id="adHeadlineInput" required maxlength="110" placeholder="وەسفەکێ کورت یێ ڕێکلامێ *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm outline-none">
+
+                    <!-- Media Type Selector: Text / Image / Video -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-media="text" onclick="setMediaType('text')" class="media-btn py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">دەق بتنێ</button>
+                        <button type="button" data-media="image" onclick="setMediaType('image')" class="media-btn py-2 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-xs font-bold">ڕەسم (Image)</button>
+                        <button type="button" data-media="video" onclick="setMediaType('video')" class="media-btn py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">ڤیدیۆ (Video)</button>
+                    </div>
+                    <input type="hidden" id="adMediaType" value="image">
+
+                    <div id="adMediaInputs" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                        <input type="url" id="adMediaUrlInput" maxlength="300" dir="ltr" placeholder="لینکێ ڕاستەوخۆ یێ ڕەسم یان ڤیدیۆیێ (https://...)" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none">
+                        <p class="text-[11px] text-slate-500">لینکێ https:// دانە، یان ڕەسم/ڤیدیۆیێ د WhatsApp دا بهنێرە.</p>
+                    </div>
+
+                    <!-- Pricing Tiers -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="setTier('2|1 ڕۆژ|3,000 IQD', this)" class="tier-btn py-2 px-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">$2 • ۱ ڕۆژ</button>
+                        <button type="button" onclick="setTier('5|1 حەفتی|7,500 IQD', this)" class="tier-btn py-2 px-2 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-xs font-bold">$5 • ۱ حەفتی</button>
+                        <button type="button" onclick="setTier('15|1 هەیڤ|22,500 IQD', this)" class="tier-btn py-2 px-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">$15 • ۱ هەیڤ</button>
+                    </div>
+                    <input type="hidden" id="adTierValue" value="5|1 حەفتی|7,500 IQD">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <select id="adPlacementSelect" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                            <option value="top">سەرێ پەڕەی</option>
+                            <option value="infeed">ناڤبەرا فۆنتان</option>
+                            <option value="square">چوارگۆشێ خوارێ</option>
+                        </select>
+                        <div class="flex items-center gap-2">
+                            <input type="color" id="adColorInput" value="#D4AF37" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent">
+                            <span id="adColorLabel" class="text-xs font-mono" dir="ltr">#D4AF37</span>
+                        </div>
+                    </div>
+
+                    <!-- Payment Box -->
+                    <div class="p-4 rounded-2xl border border-amber-500/30 bg-amber-500/5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-black">پارەدان ب ژمارە</span>
+                            <span id="selectedPlanBadge" class="text-xs font-black text-amber-600" dir="ltr">$5 ≈ 7,500 IQD</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" data-method="FIB" onclick="selectPaymentMethod('FIB')" class="pay-card py-2.5 rounded-xl border-2 border-amber-500 bg-white dark:bg-slate-900 text-xs font-black">FIB</button>
+                            <button type="button" data-method="SuperQi" onclick="selectPaymentMethod('SuperQi')" class="pay-card py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-black">SuperQi</button>
+                        </div>
+                        <div id="paymentDetailsBox" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center text-xs"></div>
+                        <div>
+                            <label id="paymentRefLabel" class="block text-xs font-bold mb-1">کۆدێ مامەڵێ یان ژمارا نێرەر *</label>
+                            <input type="text" id="adPaymentRefInput" required maxlength="40" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-mono outline-none">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="adSubmitBtn" class="w-full py-3.5 rounded-2xl bg-slate-900 text-white dark:bg-amber-500 dark:text-slate-950 font-black text-sm">
+                        <span id="adSubmitBtnText">هنارتن ب WhatsApp — $5</span>
+                    </button>
+                </form>
+
+                <div class="lg:col-span-5 space-y-3">
+                    <span class="text-xs font-bold text-slate-500 block">پێشاندانا ڕاستەوخۆ</span>
+                    <div id="adLivePreview" class="rounded-3xl border-2 border-dashed border-slate-300 dark:border-slate-700 p-5 bg-slate-50 dark:bg-slate-950 min-h-[220px]"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Usage Modal -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 glass">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-2xl p-6 relative">
+            <button onclick="closeModal()" class="absolute left-5 top-5 p-2 rounded-full bg-slate-100 dark:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <h3 id="modalFontName" class="text-2xl font-black mb-3"></h3>
+            <p id="modalPreviewText" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border mb-3 break-words"></p>
+            <pre id="modalHtmlCode" dir="ltr" class="p-3 rounded-xl bg-slate-900 text-slate-100 text-xs overflow-x-auto mb-2"></pre>
+            <pre id="modalCssCode" dir="ltr" class="p-3 rounded-xl bg-slate-900 text-slate-100 text-xs overflow-x-auto mb-4"></pre>
+            <div class="flex justify-between">
+                <a id="modalGoogleLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Google Fonts</a>
+                <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">گرتن</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 text-white dark:bg-amber-500 dark:text-slate-950 text-sm font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        const OWNER_PAYMENT_NUMBER = '07518312931';
+        const OWNER_WHATSAPP = '9647518312931';
+
+        function escapeHtml(str = '') {
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function sanitizeMediaUrl(url = '') {
+            const trimmed = String(url).trim();
+            if (trimmed.startsWith('data:image/') || trimmed.startsWith('data:video/')) return trimmed;
+            try {
+                const parsed = new URL(trimmed);
+                return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+            } catch {
+                return '';
+            }
+        }
+
+        function sanitizeUrl(url = '', fallback = 'https://example.com') {
+            try {
+                const parsed = new URL(String(url).trim());
+                return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function sanitizeColor(hex = '#D4AF37') {
+            return /^#[0-9A-Fa-f]{6}$/.test(hex) ? hex : '#D4AF37';
+        }
+
+        function renderMediaHtml(ad, compact = false) {
+            const src = sanitizeMediaUrl(ad.mediaUrl || ad.image || '');
+            if (!src || ad.mediaType === 'text') return '';
+            if (ad.mediaType === 'video' || /\.(mp4|webm|ogg)(\?|$)/i.test(src) || src.startsWith('data:video/')) {
+                const hClass = compact ? 'h-16 w-28' : 'h-44 w-full';
+                return `<video src="${escapeHtml(src)}" controls muted playsinline preload="metadata" class="${hClass} rounded-2xl object-cover bg-black shrink-0"></video>`;
+            }
+            const hClass = compact ? 'h-16 w-24' : 'h-44 w-full';
+            return `<img src="${escapeHtml(src)}" alt="${escapeHtml(ad.brand)}" loading="lazy" class="${hClass} rounded-2xl object-cover bg-slate-100 shrink-0">`;
+        }
+
+        const fontsData = [
+            { name: 'Cairo', category: 'arabic', label: 'کوردی و عەرەبی', cssFamily: "'Cairo', sans-serif", urlParam: 'Cairo:wght@400;700;900' },
+            { name: 'Tajawal', category: 'arabic', label: 'کوردی و عەرەبی', cssFamily: "'Tajawal', sans-serif", urlParam: 'Tajawal:wght@400;700' },
+            { name: 'Noto Kufi Arabic', category: 'arabic', label: 'کوردی و عەرەبی', cssFamily: "'Noto Kufi Arabic', sans-serif", urlParam: 'Noto+Kufi+Arabic:wght@400;700' },
+            { name: 'Noto Sans Arabic', category: 'arabic', label: 'کوردی و عەرەبی', cssFamily: "'Noto Sans Arabic', sans-serif", urlParam: 'Noto+Sans+Arabic:wght@400;700' },
+            { name: 'Amiri', category: 'serif', label: 'کلاسیک', cssFamily: "'Amiri', serif", urlParam: 'Amiri:wght@400;700' },
+            { name: 'Aref Ruqaa', category: 'handwriting', label: 'دەستنووسی', cssFamily: "'Aref Ruqaa', serif", urlParam: 'Aref+Ruqaa:wght@400;700' },
+            { name: 'Reem Kufi', category: 'display', label: 'نمایشی', cssFamily: "'Reem Kufi', sans-serif", urlParam: 'Reem+Kufi:wght@400;700' },
+            { name: 'Lalezar', category: 'display', label: 'نمایشی', cssFamily: "'Lalezar', cursive", urlParam: 'Lalezar' },
+            { name: 'Inter', category: 'sans', label: 'مۆدێرن', cssFamily: "'Inter', sans-serif", urlParam: 'Inter:wght@400;700;900' },
+            { name: 'Playfair Display', category: 'serif', label: 'کلاسیک', cssFamily: "'Playfair Display', serif", urlParam: 'Playfair+Display:wght@400;700' },
+            { name: 'Montserrat', category: 'sans', label: 'مۆدێرن', cssFamily: "'Montserrat', sans-serif", urlParam: 'Montserrat:wght@400;700' },
+            { name: 'Poppins', category: 'sans', label: 'مۆدێرن', cssFamily: "'Poppins', sans-serif", urlParam: 'Poppins:wght@400;700' },
+            { name: 'Bebas Neue', category: 'display', label: 'نمایشی', cssFamily: "'Bebas Neue', sans-serif", urlParam: 'Bebas+Neue' },
+            { name: 'Cinzel', category: 'serif', label: 'کلاسیک', cssFamily: "'Cinzel', serif", urlParam: 'Cinzel:wght@400;700' },
+            { name: 'Pacifico', category: 'handwriting', label: 'دەستنووسی', cssFamily: "'Pacifico', cursive", urlParam: 'Pacifico' },
+            { name: 'Fira Code', category: 'mono', label: 'کۆد', cssFamily: "'Fira Code', monospace", urlParam: 'Fira+Code:wght@400;700' },
+            { name: 'JetBrains Mono', category: 'mono', label: 'کۆد', cssFamily: "'JetBrains Mono', monospace", urlParam: 'JetBrains+Mono:wght@400;700' }
+        ];
+
+        // Published ads live in ads.json next to this file. Only the site owner edits it.
+        async function loadPublishedAds() {
+            try {
+                const res = await fetch('ads.json', { cache: 'no-store' });
+                const raw = await res.json();
+                const today = new Date().toISOString().slice(0, 10);
+                return raw.filter(a => a && (!a.until || a.until >= today)).slice(0, 50).map(a => ({
+                    brand: String(a.brand || 'Ad').slice(0, 50),
+                    headline: String(a.headline || '').slice(0, 120),
+                    url: sanitizeUrl(a.url),
+                    placement: ['top', 'infeed', 'square'].includes(a.placement) ? a.placement : 'infeed',
+                    color: sanitizeColor(a.color),
+                    mediaType: ['text', 'image', 'video'].includes(a.mediaType) ? a.mediaType : 'text',
+                    mediaUrl: sanitizeMediaUrl(a.mediaUrl || '')
+                }));
+            } catch {
+                return [];
+            }
+        }
+
+        let adsList = [];
+        let selectedPaymentMethod = 'FIB';
+
+        function readFavs() {
+            try { const v = JSON.parse(localStorage.getItem('osam_favs') || '[]'); return Array.isArray(v) ? v : []; }
+            catch { return []; }
+        }
+
+        let state = {
+            text: 'جوانیا پەیڤێ، هونەرێ نڤیسینێیە',
+            fontSize: 36,
+            fontWeight: 400,
+            textColor: 'default',
+            cardBg: 'default',
+            category: 'all',
+            searchQuery: '',
+            showFavoritesOnly: false,
+            favorites: readFavs()
+        };
+
+        const paymentConfigs = {
+            FIB: { title: 'FIB — First Iraqi Bank', step: 'بۆ 07518312931 بنێرە و کۆدێ مامەڵێ بنڤیسە.', placeholder: 'FIB-123456', refLabel: 'کۆدێ مامەڵێ یان ژمارا نێرەر (FIB) *' },
+            SuperQi: { title: 'SuperQi — سوپەر کی', step: 'بۆ 07518312931 بنێرە و کۆدێ پشتڕاستکرنێ بنڤیسە.', placeholder: 'SQ-123456', refLabel: 'کۆدێ SuperQi یان ژمارا نێرەر *' }
+        };
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2600);
+        }
+
+        function copyText(text, label = 'هاتە کۆپیکرن') {
+            if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).catch(() => {});
+            showToast(label);
+        }
+
+        function setMediaType(type) {
+            document.getElementById('adMediaType').value = type;
+            document.querySelectorAll('.media-btn').forEach(btn => {
+                const active = btn.dataset.media === type;
+                btn.classList.toggle('border-2', active);
+                btn.classList.toggle('border-amber-500', active);
+                btn.classList.toggle('bg-amber-500/10', active);
+            });
+            document.getElementById('adMediaInputs').classList.toggle('hidden', type === 'text');
+            updateAdLivePreview();
+        }
+
+        function setTier(val, btn) {
+            document.getElementById('adTierValue').value = val;
+            document.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('border-2', 'border-amber-500', 'bg-amber-500/10'));
+            btn.classList.add('border-2', 'border-amber-500', 'bg-amber-500/10');
+            updateAdLivePreview();
+        }
+
+        function setSampleText(lang) {
+            const input = document.getElementById('heroTextInput');
+            state.text = lang === 'ku' ? 'جوانیا پەیڤێ، هونەرێ نڤیسینێیە' : 'The quick brown fox jumps over the lazy dog';
+            input.dir = lang === 'ku' ? 'rtl' : 'ltr';
+            input.value = state.text;
+            updateCardPreviews();
+        }
+
+        function setTextColor(color) { state.textColor = color; updateCardPreviews(); }
+        function setCardBg(bg) { state.cardBg = bg; renderFonts(); }
+
+        function resetControls() {
+            state = { ...state, text: 'جوانیا پەیڤێ، هونەرێ نڤیسینێیە', fontSize: 36, fontWeight: 400, textColor: 'default', cardBg: 'default' };
+            document.getElementById('heroTextInput').value = state.text;
+            document.getElementById('fontSizeSlider').value = 36;
+            document.getElementById('fontSizeValue').textContent = '36px';
+            document.getElementById('fontWeightSelect').value = '400';
+            renderFonts();
+            showToast('هەمی ڕێکخستن زڤڕین');
+        }
+
+        function updateCardPreviews() {
+            const isGradient = state.textColor.startsWith('gradient-');
+            const colorStyle = (state.textColor === 'default' || isGradient) ? '' : state.textColor;
+            const isArabic = /[\u0600-\u06FF]/.test(state.text);
+            document.querySelectorAll('.font-preview-text').forEach(el => {
+                el.textContent = state.text;
+                el.dir = isArabic ? 'rtl' : 'ltr';
+                el.style.fontSize = `${state.fontSize}px`;
+                el.style.fontWeight = state.fontWeight;
+                el.style.color = colorStyle;
+                el.classList.remove('gradient-text-gold', 'gradient-text-ocean');
+                if (isGradient) el.classList.add(state.textColor);
+            });
+        }
+
+        function toggleFavorite(name) {
+            const i = state.favorites.indexOf(name);
+            if (i > -1) state.favorites.splice(i, 1); else state.favorites.push(name);
+            try { localStorage.setItem('osam_favs', JSON.stringify(state.favorites)); } catch {}
+            document.getElementById('favCount').textContent = state.favorites.length;
+            renderFonts();
+        }
+
+        function copyFontCss(name, cssFamily) {
+            copyText(`font-family: ${cssFamily};`, `CSS یێ ${name} هاتە کۆپیکرن`);
+        }
+
+        function openModal(name) {
+            const font = fontsData.find(f => f.name === name);
+            if (!font) return;
+            document.getElementById('modalFontName').textContent = font.name;
+            const preview = document.getElementById('modalPreviewText');
+            preview.textContent = state.text;
+            preview.dir = /[\u0600-\u06FF]/.test(state.text) ? 'rtl' : 'ltr';
+            preview.style.fontFamily = font.cssFamily;
+            preview.style.fontSize = '30px';
+            document.getElementById('modalHtmlCode').textContent = `<link href="https://fonts.googleapis.com/css2?family=${font.urlParam}&display=swap" rel="stylesheet">`;
+            document.getElementById('modalCssCode').textContent = `font-family: ${font.cssFamily};`;
+            document.getElementById('modalGoogleLink').href = `https://fonts.google.com/specimen/${encodeURIComponent(font.name)}`;
+            const m = document.getElementById('previewModal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+            window.lucide?.createIcons();
+        }
+
+        function closeModal() {
+            const m = document.getElementById('previewModal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+
+        function renderFonts() {
+            const grid = document.getElementById('fontsGrid');
+            const filtered = fontsData.filter(f => {
+                if (state.showFavoritesOnly && !state.favorites.includes(f.name)) return false;
+                const matchCat = state.category === 'all' || f.category === state.category;
+                const matchSearch = f.name.toLowerCase().includes(state.searchQuery) || f.label.toLowerCase().includes(state.searchQuery);
+                return matchCat && matchSearch;
+            });
+            document.getElementById('resultsCount').textContent = `نیشاندانا ${filtered.length} فۆنتان`;
+            document.getElementById('emptyState').classList.toggle('hidden', filtered.length > 0);
+
+            const bgClass = state.cardBg === 'cream' ? 'bg-[#FAF6F0] text-slate-900 border-amber-200'
+                : state.cardBg === 'midnight' ? 'bg-[#0B1120] text-white border-slate-800'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800';
+            const isGradient = state.textColor.startsWith('gradient-');
+            const colorStyle = (state.textColor === 'default' || isGradient) ? '' : `color:${state.textColor};`;
+            const isArabic = /[\u0600-\u06FF]/.test(state.text);
+
+            const infeedAds = adsList.filter(a => a.placement === 'infeed');
+            let infeedCursor = 0;
+
+            const html = [];
+            filtered.forEach((font, idx) => {
+                const isFav = state.favorites.includes(font.name);
+                html.push(`
+                    <article class="rounded-3xl border ${bgClass} p-6 flex flex-col justify-between shadow-sm">
+                        <div class="flex items-start justify-between mb-5">
+                            <div>
+                                <h3 class="text-lg font-bold">${escapeHtml(font.name)}</h3>
+                                <span class="text-[11px] text-amber-600 dark:text-amber-400 font-bold">${escapeHtml(font.label)}</span>
+                            </div>
+                            <button onclick="toggleFavorite('${escapeHtml(font.name)}')" class="p-2 rounded-xl hover:bg-rose-500/10">
+                                <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-rose-500 text-rose-500' : 'opacity-40'}"></i>
+                            </button>
+                        </div>
+                        <div class="min-h-[110px] flex items-center mb-5 overflow-hidden">
+                            <p dir="${isArabic ? 'rtl' : 'ltr'}" class="font-preview-text w-full break-words ${isGradient ? state.textColor : ''}" style="font-family:${font.cssFamily};font-size:${state.fontSize}px;font-weight:${state.fontWeight};${colorStyle}">${escapeHtml(state.text)}</p>
+                        </div>
+                        <div class="pt-4 border-t border-current/10 flex gap-2">
+                            <button onclick="copyFontCss('${escapeHtml(font.name)}', \`${font.cssFamily}\`)" class="flex-1 py-2 rounded-xl bg-slate-500/10 text-xs font-bold">کۆپی CSS</button>
+                            <button onclick="openModal('${escapeHtml(font.name)}')" class="flex-1 py-2 rounded-xl border border-current/20 text-xs font-bold">بەکارهێنان</button>
+                        </div>
+                    </article>
+                `);
+                if ((idx + 1) % 6 === 0 && (idx + 1) < filtered.length && infeedAds.length) {
+                    const ad = infeedAds[infeedCursor % infeedAds.length];
+                    infeedCursor++;
+                    html.push(`
+                        <article class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between gap-3">
+                            <div class="space-y-2">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600">Sponsored</span>
+                                ${renderMediaHtml(ad)}
+                                <h3 class="text-base font-black">${escapeHtml(ad.brand)}</h3>
+                                <p class="text-sm text-slate-500">${escapeHtml(ad.headline)}</p>
+                            </div>
+                            <a href="${escapeHtml(sanitizeUrl(ad.url))}" target="_blank" rel="noopener noreferrer nofollow" class="py-2.5 rounded-xl text-white text-xs font-bold text-center" style="background:${sanitizeColor(ad.color)}">سەرەدان</a>
+                        </article>
+                    `);
+                }
+            });
+            grid.innerHTML = html.join('');
+            window.lucide?.createIcons();
+        }
+
+        function renderAllAdSlots() {
+            const top = document.getElementById('topAdSlot');
+            const topAd = adsList.find(a => a.placement === 'top');
+            if (top) top.innerHTML = '';
+            if (top && topAd) {
+                top.innerHTML = `<div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                    <div class="flex items-center gap-4">
+                        ${renderMediaHtml(topAd, true)}
+                        <div>
+                            <span class="text-[10px] font-bold text-amber-600">Sponsored</span>
+                            <h4 class="font-black text-sm">${escapeHtml(topAd.brand)}</h4>
+                            <p class="text-xs text-slate-500">${escapeHtml(topAd.headline)}</p>
+                        </div>
+                    </div>
+                    <a href="${escapeHtml(sanitizeUrl(topAd.url))}" target="_blank" rel="noopener noreferrer nofollow" class="px-4 py-2 rounded-xl text-white text-xs font-bold shrink-0 text-center" style="background:${sanitizeColor(topAd.color)}">سەرەدان ←</a>
+                </div>`;
+            }
+            const sq = document.getElementById('squareAdSlot');
+            const sqAds = adsList.filter(a => a.placement === 'square');
+            if (sq) {
+                sq.innerHTML = !sqAds.length ? '<p class="text-sm text-slate-500">جهێ ڕێکلاما تە ڤالایە.</p>' : sqAds.map(ad => `<div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
+                    <span class="text-[10px] font-bold text-amber-600">Sponsored</span>
+                    ${renderMediaHtml(ad)}
+                    <h4 class="text-lg font-black">${escapeHtml(ad.brand)}</h4>
+                    <p class="text-sm text-slate-500">${escapeHtml(ad.headline)}</p>
+                    <a href="${escapeHtml(sanitizeUrl(ad.url))}" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-4 py-2 rounded-xl text-white text-xs font-bold" style="background:${sanitizeColor(ad.color)}">سەرەدان</a>
+                </div>`).join('');
+            }
+        }
+
+        function openAdvertiseModal(placement) {
+            if (placement) document.getElementById('adPlacementSelect').value = placement;
+            updateAdLivePreview();
+            const m = document.getElementById('advertiseModal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+            window.lucide?.createIcons();
+        }
+        function closeAdvertiseModal() {
+            const m = document.getElementById('advertiseModal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = paymentConfigs[method] ? method : 'FIB';
+            const cfg = paymentConfigs[selectedPaymentMethod];
+            document.querySelectorAll('.pay-card').forEach(btn => btn.classList.toggle('border-amber-500', btn.dataset.method === selectedPaymentMethod));
+            document.getElementById('paymentDetailsBox').innerHTML = `
+                <div class="sm:col-span-12 space-y-1.5">
+                    <p class="font-bold">${escapeHtml(cfg.title)}</p>
+                    <p class="text-slate-500">${escapeHtml(cfg.step)}</p>
+                    <div class="flex items-center gap-2 pt-1">
+                        <code dir="ltr" class="px-2.5 py-1 rounded bg-white dark:bg-slate-900 border font-mono font-bold">${OWNER_PAYMENT_NUMBER}</code>
+                        <button type="button" onclick="copyText('${OWNER_PAYMENT_NUMBER}','ژمارە هاتە کۆپیکرن')" class="px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold">کۆپی</button>
+                    </div>
+                </div>`;
+            document.getElementById('paymentRefLabel').textContent = cfg.refLabel;
+            document.getElementById('adPaymentRefInput').placeholder = cfg.placeholder;
+        }
+
+        function updateAdLivePreview() {
+            const brand = document.getElementById('adBrandInput')?.value.trim() || 'ناڤێ براندی';
+            const headline = document.getElementById('adHeadlineInput')?.value.trim() || 'وەسفێ ڕێکلاما تە';
+            const color = sanitizeColor(document.getElementById('adColorInput')?.value);
+            const mediaType = document.getElementById('adMediaType')?.value || 'text';
+            const mediaUrl = sanitizeMediaUrl(document.getElementById('adMediaUrlInput')?.value || '');
+            const [price, duration, iqd] = (document.getElementById('adTierValue')?.value || '5|1 حەفتی|7,500 IQD').split('|');
+            document.getElementById('adColorLabel').textContent = color.toUpperCase();
+            document.getElementById('selectedPlanBadge').textContent = `$${price} ≈ ${iqd}`;
+            document.getElementById('adSubmitBtnText').textContent = `هنارتن ب WhatsApp — $${price} (${duration})`;
+            document.getElementById('adLivePreview').innerHTML = `
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600">Preview • ${escapeHtml(duration)}</span>
+                <div class="mt-2.5 space-y-2">
+                    ${renderMediaHtml({ brand, mediaType, mediaUrl })}
+                    <h4 class="text-base font-black">${escapeHtml(brand)}</h4>
+                    <p class="text-xs text-slate-500">${escapeHtml(headline)}</p>
+                    <span class="inline-block px-4 py-2 rounded-xl text-white text-xs font-bold" style="background:${color}">سەرەدان</span>
+                </div>`;
+        }
+
+        function updateCategoryPillsUI() {
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const active = btn.dataset.category === state.category;
+                btn.className = active
+                    ? 'cat-pill px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-slate-900 text-white dark:bg-amber-500 dark:text-slate-950'
+                    : 'cat-pill px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800';
+            });
+        }
+
+        async function init() {
+            document.getElementById('favCount').textContent = state.favorites.length;
+            renderFonts();
+            selectPaymentMethod('FIB');
+            setMediaType('image');
+            updateAdLivePreview();
+
+            document.getElementById('heroTextInput').addEventListener('input', e => { state.text = e.target.value || 'Osam ãhmad'; updateCardPreviews(); });
+            document.getElementById('fontSizeSlider').addEventListener('input', e => { state.fontSize = +e.target.value; document.getElementById('fontSizeValue').textContent = `${state.fontSize}px`; updateCardPreviews(); });
+            document.getElementById('fontWeightSelect').addEventListener('change', e => { state.fontWeight = +e.target.value; updateCardPreviews(); });
+            document.getElementById('customColorPicker').addEventListener('input', e => setTextColor(e.target.value));
+            document.getElementById('searchInput').addEventListener('input', e => { state.searchQuery = e.target.value.toLowerCase(); renderFonts(); });
+            document.getElementById('toggleFavoritesBtn').addEventListener('click', () => { state.showFavoritesOnly = !state.showFavoritesOnly; document.getElementById('activeFilterLabel').classList.toggle('hidden', !state.showFavoritesOnly); renderFonts(); });
+            document.getElementById('themeToggle').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+
+            document.querySelectorAll('.cat-pill').forEach(btn => btn.addEventListener('click', () => {
+                state.showFavoritesOnly = false;
+                document.getElementById('activeFilterLabel').classList.add('hidden');
+                state.category = btn.dataset.category;
+                updateCategoryPillsUI();
+                renderFonts();
+            }));
+
+            ['adBrandInput', 'adHeadlineInput', 'adUrlInput', 'adMediaUrlInput', 'adColorInput', 'adPlacementSelect'].forEach(id => {
+                document.getElementById(id)?.addEventListener('input', () => {
+                    updateAdLivePreview();
+                });
+            });
+
+            document.getElementById('adSubmissionForm').addEventListener('submit', e => {
+                e.preventDefault();
+                const brand = document.getElementById('adBrandInput').value.trim();
+                const headline = document.getElementById('adHeadlineInput').value.trim();
+                const url = sanitizeUrl(document.getElementById('adUrlInput').value, '');
+                const ref = document.getElementById('adPaymentRefInput').value.trim();
+                if (!brand || !headline || !url || ref.length < 4) { showToast('تکایە هەمی خانەیان ب دروستی پڕ بکە'); return; }
+
+                const mediaType = document.getElementById('adMediaType').value;
+                const mediaUrl = mediaType === 'text' ? '' : sanitizeMediaUrl(document.getElementById('adMediaUrlInput').value);
+                const [price, duration] = document.getElementById('adTierValue').value.split('|');
+                const days = { '2': 1, '5': 7, '15': 30 }[price];
+                const ad = {
+                    brand, headline, url,
+                    placement: document.getElementById('adPlacementSelect').value,
+                    color: sanitizeColor(document.getElementById('adColorInput').value),
+                    mediaType, mediaUrl,
+                    until: new Date(Date.now() + days * 86400000).toISOString().slice(0, 10)
+                };
+                const message = `داخوازیا ڕێکلامێ\nبها: $${price} (${duration})\nپارەدان: ${selectedPaymentMethod}\nکۆدێ مامەڵێ: ${ref}\n\n${JSON.stringify(ad)}`;
+                window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+                showToast('د WhatsApp دا دوگمەیا هنارتنێ بگرە');
+            });
+            window.lucide?.createIcons();
+
+            adsList = await loadPublishedAds();
+            renderAllAdSlots();
+            renderFonts();
+        }
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
