@@ -224,6 +224,7 @@
                             <option value="top">سەرێ پەڕەی</option>
                             <option value="infeed">ناڤبەرا فۆنتان</option>
                             <option value="square">چوارگۆشێ خوارێ</option>
+                            <option value="fullscreen">تژی-شاشە</option>
                         </select>
                         <div class="flex items-center gap-2">
                             <input type="color" id="adColorInput" value="#D4AF37" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent">
@@ -258,6 +259,17 @@
                     <div id="adLivePreview" class="rounded-3xl border-2 border-dashed border-slate-300 dark:border-slate-700 p-5 bg-slate-50 dark:bg-slate-950 min-h-[220px]"></div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Full-screen Ad -->
+    <div id="fullAd" role="dialog" aria-modal="true" aria-label="ڕێکلام" class="hidden" style="position:fixed;inset:0;z-index:60;background:rgba(2,6,23,.96);align-items:center;justify-content:center;padding:1rem;overflow-y:auto">
+        <div class="w-full max-w-2xl text-center" style="margin:auto;color:#fff">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold" style="color:#fbbf24">Sponsored</span>
+                <button id="fullAdClose" type="button" disabled class="px-4 py-2 rounded-full text-xs font-black" style="background:#fff;color:#0f172a"></button>
+            </div>
+            <div id="fullAdBody" class="space-y-3"></div>
         </div>
     </div>
 
@@ -417,7 +429,7 @@
                     brand: String(a.brand || 'Ad').slice(0, 50),
                     headline: String(a.headline || '').slice(0, 120),
                     url: sanitizeUrl(a.url),
-                    placement: ['top', 'infeed', 'square'].includes(a.placement) ? a.placement : 'infeed',
+                    placement: ['top', 'infeed', 'square', 'fullscreen'].includes(a.placement) ? a.placement : 'infeed',
                     color: sanitizeColor(a.color),
                     mediaType: ['text', 'image', 'video'].includes(a.mediaType) ? a.mediaType : 'text',
                     mediaUrl: sanitizeMediaUrl(a.mediaUrl || '')
@@ -740,6 +752,45 @@
             }
         }
 
+        // Full-screen ad: at most once a day per visitor; can be closed after 5 seconds.
+        function showFullScreenAd() {
+            const live = adsList.filter(a => a.placement === 'fullscreen');
+            const today = new Date().toLocaleDateString('en-CA');
+            try { if (localStorage.getItem('osam_fullad') === today) return; } catch {}
+            if (!live.length) return;
+            const ad = live[Math.floor(Math.random() * live.length)];
+            const box = document.getElementById('fullAd');
+            const body = document.getElementById('fullAdBody');
+            const close = document.getElementById('fullAdClose');
+            body.innerHTML = `
+                ${renderMediaHtml(ad)}
+                <h3 class="text-2xl font-black">${escapeHtml(ad.brand)}</h3>
+                <p class="text-sm">${escapeHtml(ad.headline)}</p>
+                <a href="${escapeHtml(sanitizeUrl(ad.url))}" target="_blank" rel="noopener noreferrer nofollow" class="inline-block px-6 py-3 rounded-2xl text-white text-sm font-black" style="background:${sanitizeColor(ad.color)}">سەرەدان</a>`;
+            const media = body.querySelector('img, video');
+            if (media) { media.style.objectFit = 'contain'; media.style.height = 'auto'; media.style.maxHeight = '55vh'; }
+            const video = body.querySelector('video');
+            if (video) { video.muted = true; video.autoplay = true; video.loop = true; video.play?.().catch(() => {}); }
+            box.classList.remove('hidden'); box.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            try { localStorage.setItem('osam_fullad', today); } catch {}
+            let left = 5;
+            close.disabled = true;
+            close.textContent = `چاڤەرێ بە ${left}`;
+            const timer = setInterval(() => {
+                if (--left > 0) { close.textContent = `چاڤەرێ بە ${left}`; return; }
+                clearInterval(timer);
+                close.disabled = false;
+                close.textContent = 'گرتن ✕';
+            }, 1000);
+            close.onclick = () => {
+                video?.pause();
+                box.classList.add('hidden'); box.style.display = '';
+                body.innerHTML = '';
+                document.body.style.overflow = '';
+            };
+        }
+
         function openAdvertiseModal(placement) {
             if (placement) document.getElementById('adPlacementSelect').value = placement;
             updateAdLivePreview();
@@ -869,6 +920,7 @@
             adsList = await loadPublishedAds();
             renderAllAdSlots();
             renderFonts();
+            showFullScreenAd();
         }
         window.addEventListener('DOMContentLoaded', init);
     </script>
